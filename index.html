@@ -242,6 +242,13 @@ html.js-reveal .card.in:hover{transform:translateY(-4px) scale(1.012)}
 .src-tab{transition:transform .25s ease,border-color .2s,box-shadow .2s}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.card:hover,.post:hover,.src-cat:hover,.src-tab:hover,a.contact-card:hover{transform:none}html.js-reveal [data-reveal]{opacity:1;transform:none}}
 @media print{html.js-reveal [data-reveal]{opacity:1!important;transform:none!important}}
+
+.src-back{display:none;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:10px;padding:10px 24px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;min-height:50px;margin-bottom:34px}
+.src-back:hover{background:var(--pale)}
+body.src-page .src-back{display:inline-flex}
+body.src-page main>*:not(#sources){display:none}
+body.src-page #sources{padding-top:56px}
+html[dir="ltr"] .src-back>span:first-child{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -434,6 +441,7 @@ html.js-reveal .card.in:hover{transform:translateY(-4px) scale(1.012)}
 
 <section class="alt" id="sources">
   <div class="wrap">
+    <button class="src-back" id="srcBack" type="button"><span aria-hidden="true">&#8594;</span><span data-ar="العودة إلى الصفحة الرئيسية" data-en="Back to home page">العودة إلى الصفحة الرئيسية</span></button>
     <div class="sec-head">
       <div class="tag" data-ar="مصادر المعرفة" data-en="Knowledge sources">مصادر المعرفة</div>
       <h3 data-ar="مكتبة المنصة المرجعية" data-en="The platforms reference library">مكتبة المنصة المرجعية</h3>
@@ -2005,14 +2013,38 @@ html.js-reveal .card.in:hover{transform:translateY(-4px) scale(1.012)}
   document.getElementById('readerClose').addEventListener('click',function(){ openArticle=-1; renderReader(); });
 
   var tabs=document.querySelectorAll('.src-tab');
+  function openSrcPage(panelId,push){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected',String(t.getAttribute('data-panel')===panelId)); });
+    document.querySelectorAll('.src-panel').forEach(function(p){ p.classList.toggle('open',p.id===panelId); });
+    document.querySelector('.src-toolbar').classList.add('show');
+    document.body.classList.add('src-page');
+    applySrcFilter();
+    if(push){
+      var hash=(panelId==='panelAr')?'#sources-ar':'#sources-other';
+      if(window.location.hash!==hash) history.pushState({srcPage:panelId},'',hash);
+    }
+    window.scrollTo(0,0);
+  }
+  function closeSrcPage(){
+    document.body.classList.remove('src-page');
+    tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.src-panel').forEach(function(p){ p.classList.remove('open'); });
+    document.querySelector('.src-toolbar').classList.remove('show');
+  }
   tabs.forEach(function(tab){
-    tab.addEventListener('click',function(){
-      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
-      tab.setAttribute('aria-selected','true');
-      document.querySelectorAll('.src-panel').forEach(function(p){ p.classList.remove('open'); });
-      document.getElementById(tab.getAttribute('data-panel')).classList.add('open');document.querySelector('.src-toolbar').classList.add('show');
-      applySrcFilter();
-    });
+    tab.addEventListener('click',function(){ openSrcPage(tab.getAttribute('data-panel'),true); });
+  });
+  document.getElementById('srcBack').addEventListener('click',function(){
+    if(window.location.hash==='#sources-ar'||window.location.hash==='#sources-other'){ history.back(); }
+    else{ closeSrcPage(); document.getElementById('sources').scrollIntoView(); }
+  });
+  window.addEventListener('hashchange',function(){
+    if(window.location.hash==='#sources-ar') openSrcPage('panelAr',false);
+    else if(window.location.hash==='#sources-other') openSrcPage('panelOther',false);
+    else if(document.body.classList.contains('src-page')) closeSrcPage();
+  });
+  document.querySelectorAll('#mainNav a, footer a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){ if(document.body.classList.contains('src-page')) closeSrcPage(); });
   });
 
 var srcAxis='all';
@@ -2054,6 +2086,8 @@ var srcAxis='all';
     });
   });
   applySrcFilter();
+  if(window.location.hash==='#sources-ar') openSrcPage('panelAr',false);
+  else if(window.location.hash==='#sources-other') openSrcPage('panelOther',false);
 
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js-reveal');
