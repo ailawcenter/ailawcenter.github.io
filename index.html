@@ -249,6 +249,20 @@ body.src-page .src-back{display:inline-flex}
 body.src-page main>*:not(#sources){display:none}
 body.src-page #sources{padding-top:56px}
 html[dir="ltr"] .src-back>span:first-child{transform:scaleX(-1)}
+
+.src-actions{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.src-actions .src-open{margin-top:0;padding-top:0}
+.src-read{background:var(--navy);border:1.5px solid var(--navy);color:#fff;border-radius:10px;padding:9px 22px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;min-height:46px}
+.src-read:hover{background:var(--navy2)}
+.book-reader{display:none;padding:56px 0 80px;background:var(--pale2)}
+body.read-page main,body.read-page footer{display:none}
+body.read-page .book-reader{display:block}
+.book-reader .src-back{display:inline-flex}
+.book-reader h3{color:var(--navy);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.55;margin-bottom:8px}
+.book-reader .book-org{color:var(--sky);font-weight:600;margin-bottom:22px}
+.book-reader .book-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.book-frame{width:100%;height:calc(100vh - 240px);min-height:560px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.book-note{color:var(--muted);margin-top:16px;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -2738,6 +2752,19 @@ html[dir="ltr"] .src-back>span:first-child{transform:scaleX(-1)}
 </section>
 </main>
 
+<div class="book-reader" id="bookReader">
+  <div class="wrap">
+    <button class="src-back" id="bookBack" type="button"><span aria-hidden="true">&#8594;</span><span data-ar="العودة إلى المكتبة" data-en="Back to the library">العودة إلى المكتبة</span></button>
+    <h3 id="bookTitle" dir="auto"></h3>
+    <p class="book-org" id="bookOrg" dir="auto"></p>
+    <div class="book-actions">
+      <a class="btn ghost" id="bookOriginal" href="#" target="_blank" rel="noopener"><span data-ar="فتح المصدر الأصلي" data-en="Open the original source">فتح المصدر الأصلي</span></a>
+    </div>
+    <iframe class="book-frame" id="bookFrame" title="قارئ الكتاب داخل الموقع" loading="lazy"></iframe>
+    <p class="book-note" data-ar="إذا لم يظهر الملف داخل القارئ فمصدره يمنع العرض داخل المواقع الأخرى، وعندها افتحه من المصدر الأصلي بالزر أعلاه" data-en="If the file does not appear in the reader, its source blocks embedded display, so open it from the original source with the button above">إذا لم يظهر الملف داخل القارئ فمصدره يمنع العرض داخل المواقع الأخرى، وعندها افتحه من المصدر الأصلي بالزر أعلاه</p>
+  </div>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -2861,7 +2888,7 @@ html[dir="ltr"] .src-back>span:first-child{transform:scaleX(-1)}
   document.getElementById('readerClose').addEventListener('click',function(){ openArticle=-1; renderReader(); });
 
   var tabs=document.querySelectorAll('.src-tab');
-  function openSrcPage(panelId,push){
+  function openSrcPage(panelId,push,keepScroll){
     tabs.forEach(function(t){ t.setAttribute('aria-selected',String(t.getAttribute('data-panel')===panelId)); });
     document.querySelectorAll('.src-panel').forEach(function(p){ p.classList.toggle('open',p.id===panelId); });
     document.querySelector('.src-toolbar').classList.add('show');
@@ -2871,7 +2898,7 @@ html[dir="ltr"] .src-back>span:first-child{transform:scaleX(-1)}
       var hash=(panelId==='panelAr')?'#sources-ar':'#sources-other';
       if(window.location.hash!==hash) history.pushState({srcPage:panelId},'',hash);
     }
-    window.scrollTo(0,0);
+    if(!keepScroll) window.scrollTo(0,0);
   }
   function closeSrcPage(){
     document.body.classList.remove('src-page');
@@ -2887,8 +2914,9 @@ html[dir="ltr"] .src-back>span:first-child{transform:scaleX(-1)}
     else{ closeSrcPage(); document.getElementById('sources').scrollIntoView(); }
   });
   window.addEventListener('hashchange',function(){
-    if(window.location.hash==='#sources-ar') openSrcPage('panelAr',false);
-    else if(window.location.hash==='#sources-other') openSrcPage('panelOther',false);
+    var fromReader=document.body.classList.contains('read-page');
+    if(window.location.hash==='#sources-ar') openSrcPage('panelAr',false,fromReader);
+    else if(window.location.hash==='#sources-other') openSrcPage('panelOther',false,fromReader);
     else if(document.body.classList.contains('src-page')) closeSrcPage();
   });
   document.querySelectorAll('#mainNav a, footer a[href^="#"]').forEach(function(a){
@@ -2936,6 +2964,48 @@ var srcAxis='all';
   applySrcFilter();
   if(window.location.hash==='#sources-ar') openSrcPage('panelAr',false);
   else if(window.location.hash==='#sources-other') openSrcPage('panelOther',false);
+
+  function isPdfLink(href){ return /\.pdf($|[?#])/i.test(href)||/mimetype=application(\/pdf|%2fpdf)/i.test(href); }
+  function closeBookReader(){
+    document.body.classList.remove('read-page');
+    document.getElementById('bookFrame').src='about:blank';
+  }
+  function openBookReader(card,href){
+    document.getElementById('bookTitle').textContent=card.querySelector('.src-title').textContent;
+    document.getElementById('bookOrg').textContent=card.querySelector('.src-org').textContent;
+    document.getElementById('bookOriginal').href=href;
+    document.getElementById('bookFrame').src=href+(href.indexOf('#')>-1?'':'#view=FitH');
+    document.body.classList.add('read-page');
+    if(window.location.hash!=='#read') history.pushState({bookReader:true},'','#read');
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.src-card .src-open').forEach(function(link){
+    var href=link.getAttribute('href');
+    if(!isPdfLink(href)) return;
+    var actions=document.createElement('div');
+    actions.className='src-actions';
+    link.parentNode.insertBefore(actions,link);
+    var readBtn=document.createElement('button');
+    readBtn.type='button';
+    readBtn.className='src-read';
+    var label=document.createElement('span');
+    label.setAttribute('data-ar','اقرأ داخل الموقع');
+    label.setAttribute('data-en','Read on this site');
+    label.textContent=(lang==='ar')?'اقرأ داخل الموقع':'Read on this site';
+    readBtn.appendChild(label);
+    readBtn.addEventListener('click',function(){ openBookReader(link.closest('.src-card'),href); });
+    actions.appendChild(readBtn);
+    actions.appendChild(link);
+  });
+  document.getElementById('bookBack').addEventListener('click',function(){
+    if(window.location.hash==='#read'){ history.back(); } else { closeBookReader(); }
+  });
+  window.addEventListener('hashchange',function(){
+    if(document.body.classList.contains('read-page')&&window.location.hash!=='#read') closeBookReader();
+  });
+  document.querySelectorAll('#mainNav a, footer a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){ if(document.body.classList.contains('read-page')) closeBookReader(); });
+  });
 
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js-reveal');
