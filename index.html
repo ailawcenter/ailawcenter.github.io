@@ -192,7 +192,7 @@ section{padding:64px 0}
 .ref-list li{flex-wrap:wrap}
 }
 .src-tab-n{display:inline-block;margin-top:10px;background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:1px 16px;font-size:.88rem;font-weight:700}
-.src-toolbar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:40px;box-shadow:0 4px 18px rgba(11,46,82,.05)}
+.src-toolbar{display:none}.src-toolbar.show{display:block}.src-toolbar{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin-bottom:40px;box-shadow:0 4px 18px rgba(11,46,82,.05)}
 .src-search{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:0 16px;background:var(--pale2);min-height:54px}
 .src-search:focus-within{border-color:var(--sky);background:#fff;box-shadow:0 0 0 3px rgba(27,127,193,.15)}
 .src-search svg{flex:none}
@@ -310,6 +310,7 @@ html.js-reveal .card.in:hover{transform:translateY(-4px) scale(1.012)}
   </div>
 </div>
 
+
 <section aria-label="محاور عمل المنصة">
   <div class="wrap">
     <div class="sec-head">
@@ -360,7 +361,6 @@ html.js-reveal .card.in:hover{transform:translateY(-4px) scale(1.012)}
     </div>
   </div>
 </section>
-
 <section class="alt" id="about">
   <div class="wrap">
     <div class="sec-head">
@@ -442,7 +442,7 @@ html.js-reveal .card.in:hover{transform:translateY(-4px) scale(1.012)}
     </div>
 
     <div class="src-tabs" role="tablist">
-      <button class="src-tab" role="tab" aria-selected="true" data-panel="panelAr" type="button">
+      <button class="src-tab" role="tab" aria-selected="false" data-panel="panelAr" type="button">
         <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#0b2e52"/><text x="32" y="43" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">ع</text></svg>
         <span>
           <h4 data-ar="مصادر عربية" data-en="Arabic sources">مصادر عربية</h4>
@@ -479,7 +479,7 @@ html.js-reveal .card.in:hover{transform:translateY(-4px) scale(1.012)}
       <p class="src-count" id="srcCount" aria-live="polite"></p>
     </div>
 
-    <div class="src-panel open" id="panelAr">
+    <div class="src-panel" id="panelAr">
       <div class="src-group" data-axis="governance">
         <div class="src-group-head"><span class="hex" aria-hidden="true"></span><h4 data-ar="حوكمة الذكاء الاصطناعي والامتثال التشريعي" data-en="AI Governance and Legislative Compliance">حوكمة الذكاء الاصطناعي والامتثال التشريعي</h4><span class="src-group-n">22</span><span class="line" aria-hidden="true"></span></div>
         <div class="src-grid">
@@ -2010,7 +2010,7 @@ html.js-reveal .card.in:hover{transform:translateY(-4px) scale(1.012)}
       tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
       tab.setAttribute('aria-selected','true');
       document.querySelectorAll('.src-panel').forEach(function(p){ p.classList.remove('open'); });
-      document.getElementById(tab.getAttribute('data-panel')).classList.add('open');
+      document.getElementById(tab.getAttribute('data-panel')).classList.add('open');document.querySelector('.src-toolbar').classList.add('show');
       applySrcFilter();
     });
   });
