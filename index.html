@@ -304,7 +304,7 @@ html[dir=ltr] #fxProgress{transform-origin:0 0}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.hero h2 .hl{background:linear-gradient(90deg,var(--sky),#0b5e96,var(--gold),var(--sky));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fxPan 6s linear infinite}}
 
 /* --- Hero big counters (NumberFlow spirit) --- */
-.fx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;max-width:580px}
+.fx-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px;max-width:430px}
 .fx-stat{background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:14px 8px 11px;text-align:center;box-shadow:inset 0 1px 0 #fff,0 18px 34px -20px rgba(11,46,82,.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
 .fx-num{display:block;font-size:2.15rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--navy)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.fx-num{background:linear-gradient(120deg,var(--navy),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}}
@@ -393,11 +393,16 @@ html.js-reveal .contact-card.in:hover{transform:translateY(-6px) scale(1.02)}
 </style>
 
 <style id="latest-posts-carousel-css">
-/* Latest publications: auto-moving synced carousel (posts.json from Telegram via GitHub Actions) */
-#latestPosts{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-#latestPosts>.post{flex:0 0 calc(50% - 13px);scroll-snap-align:start}
-@media(max-width:700px){#latestPosts{gap:16px}#latestPosts>.post{flex-basis:86%}}
-@media(prefers-reduced-motion:reduce){#latestPosts{scroll-behavior:auto}}
+/* Latest publications: continuously moving synced marquee (posts.json from Telegram via GitHub Actions) */
+#latestPosts{display:block;overflow:hidden;padding:6px 2px 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.latest-track{display:flex;gap:0;width:max-content;animation:latestMarqueeRtl 48s linear infinite;will-change:transform}
+html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
+#latestPosts:hover .latest-track,#latestPosts:focus-within .latest-track,#latestPosts.latest-paused .latest-track{animation-play-state:paused}
+.latest-track>.post{flex:0 0 min(470px,86vw);margin-inline-end:26px}
+@keyframes latestMarqueeRtl{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes latestMarqueeLtr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.latest-track{animation-duration:40s}.latest-track>.post{margin-inline-end:16px}}
+@media(prefers-reduced-motion:reduce){#latestPosts{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.latest-track{animation:none}}
 </style>
 </head>
 <body>
@@ -463,7 +468,6 @@ html.js-reveal .contact-card.in:hover{transform:translateY(-6px) scale(1.02)}
       <div class="fx-stats" aria-label="أرقام المنصة">
         <div class="fx-stat"><span class="fx-num" data-target="260">260</span><span data-ar="مصدراً معرفياً" data-en="knowledge sources">مصدراً معرفياً</span></div>
         <div class="fx-stat"><span class="fx-num" data-target="8">8</span><span data-ar="محاور عمل" data-en="areas of work">محاور عمل</span></div>
-        <div class="fx-stat"><span class="fx-num" data-target="2">2</span><span data-ar="لغتا نشر" data-en="publishing languages">لغتا نشر</span></div>
       </div>
     </div>
     <figure class="hero-fig">
@@ -3201,7 +3205,7 @@ var srcAxis='all';
   }
   function loadLatestPosts(){
     if(window.location.protocol.indexOf('http')!==0) return;
-    fetch('posts.json',{cache:'no-store'})
+    fetch('posts.json?v='+Date.now(),{cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('no feed'); return r.json(); })
       .then(function(data){
         if(JSON.stringify(data)!==JSON.stringify(latestPostsData)){ latestPostsData=data; renderLatestPosts(); }
@@ -3209,7 +3213,7 @@ var srcAxis='all';
       .catch(function(){});
   }
   loadLatestPosts();
-  setInterval(loadLatestPosts,15*60*1000);
+  setInterval(loadLatestPosts,5*60*1000);
 
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js-reveal');
@@ -3330,33 +3334,37 @@ var srcAxis='all';
   if(!box) return;
   box.setAttribute('role','region');
   box.setAttribute('aria-label',document.documentElement.lang==='en'?'Latest platform publications':'أحدث ما نشرته المنصة');
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced) return;
-  var paused=false,resumeTimer=null,inView=true;
-  function pause(ms){ paused=true; clearTimeout(resumeTimer); resumeTimer=setTimeout(function(){paused=false;},ms||8000); }
-  ['pointerdown','touchstart','wheel'].forEach(function(ev){ box.addEventListener(ev,function(){pause(10000);},{passive:true}); });
-  box.addEventListener('mouseenter',function(){paused=true;});
-  box.addEventListener('mouseleave',function(){pause(2500);});
-  box.addEventListener('focusin',function(){paused=true;});
-  box.addEventListener('focusout',function(){pause(2500);});
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ inView=es[0].isIntersecting; },{threshold:.15}).observe(box);
+  var building=false;
+  function buildTrack(){
+    if(building) return;
+    var cards=Array.prototype.filter.call(box.children,function(el){return el.classList&&el.classList.contains('post');});
+    if(!cards.length) return;
+    building=true;
+    var track=document.createElement('div');
+    track.className='latest-track';
+    cards.forEach(function(card){ track.appendChild(card); });
+    cards.forEach(function(card){
+      var clone=card.cloneNode(true);
+      clone.setAttribute('aria-hidden','true');
+      Array.prototype.forEach.call(clone.querySelectorAll('a'),function(a){a.setAttribute('tabindex','-1');});
+      track.appendChild(clone);
+    });
+    box.innerHTML='';
+    box.appendChild(track);
+    building=false;
   }
-  setInterval(function(){
-    if(paused||document.hidden||!inView) return;
-    var card=box.querySelector('.post'); if(!card) return;
-    var step=card.getBoundingClientRect().width+26;
-    var max=box.scrollWidth-box.clientWidth;
-    if(max<=10) return;
-    var rtl=(document.documentElement.dir==='rtl'||document.documentElement.lang==='ar');
-    if(rtl){
-      if(box.scrollLeft<=-max+12){ box.scrollTo({left:0,behavior:'smooth'}); }
-      else{ box.scrollBy({left:-step,behavior:'smooth'}); }
-    }else{
-      if(box.scrollLeft>=max-12){ box.scrollTo({left:0,behavior:'smooth'}); }
-      else{ box.scrollBy({left:step,behavior:'smooth'}); }
-    }
-  },4200);
+  buildTrack();
+  if('MutationObserver' in window){
+    new MutationObserver(function(){ buildTrack(); }).observe(box,{childList:true});
+  }
+  var resumeTimer=null;
+  function pauseBriefly(){
+    box.classList.add('latest-paused');
+    clearTimeout(resumeTimer);
+    resumeTimer=setTimeout(function(){box.classList.remove('latest-paused');},6000);
+  }
+  box.addEventListener('touchstart',pauseBriefly,{passive:true});
+  box.addEventListener('pointerdown',pauseBriefly,{passive:true});
 })();
 </script>
 </body>
