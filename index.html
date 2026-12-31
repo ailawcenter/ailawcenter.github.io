@@ -395,7 +395,7 @@ html.js-reveal .contact-card.in:hover{transform:translateY(-6px) scale(1.02)}
 <style id="latest-posts-carousel-css">
 /* Latest publications: continuously moving synced marquee (posts.json from Telegram via GitHub Actions) */
 #latestPosts{display:block;overflow:hidden;padding:6px 2px 18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.latest-track{display:flex;gap:0;width:max-content;animation:latestMarqueeRtl 48s linear infinite;will-change:transform}
+.latest-track{display:flex;gap:0;width:max-content;animation:latestMarqueeRtl 48s linear infinite reverse;will-change:transform}
 html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
 #latestPosts:hover .latest-track,#latestPosts:focus-within .latest-track,#latestPosts.latest-paused .latest-track{animation-play-state:paused}
 .latest-track>.post{flex:0 0 min(470px,86vw);margin-inline-end:26px}
