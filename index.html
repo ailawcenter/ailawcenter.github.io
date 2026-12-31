@@ -252,7 +252,7 @@ html[dir="ltr"] .src-back>span:first-child{transform:scaleX(-1)}
 
 .src-actions{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .src-actions .src-open{margin-top:0;padding-top:0}
-.src-read{background:var(--navy);border:1.5px solid var(--navy);color:#fff;border-radius:10px;padding:9px 22px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;min-height:46px}
+.src-read{background:var(--navy);border:1.5px solid var(--navy);color:#fff;border-radius:10px;padding:9px 22px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
 .src-read:hover{background:var(--navy2)}
 .book-reader{display:none;padding:56px 0 80px;background:var(--pale2)}
 body.read-page main,body.read-page footer{display:none}
@@ -650,7 +650,7 @@ html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
       <div class="src-group" data-axis="governance">
         <div class="src-group-head"><span class="hex" aria-hidden="true"></span><h4 data-ar="حوكمة الذكاء الاصطناعي والامتثال التشريعي" data-en="AI Governance and Legislative Compliance">حوكمة الذكاء الاصطناعي والامتثال التشريعي</h4><span class="src-group-n">36</span><span class="line" aria-hidden="true"></span></div>
         <div class="src-grid">
-        <article class="src-card" data-axis="governance" data-search="ارشادات اعتماد واستخدام الذكاء الاصطناعي بشكل امن الوكاله الوطنيه للامن السيبراني في دوله قطر الاصدار 1 0 فبراير 2024">
+        <article class="src-card" data-source-id="ncsa-secure-ai-guidelines" data-axis="governance" data-search="ارشادات اعتماد واستخدام الذكاء الاصطناعي بشكل امن الوكاله الوطنيه للامن السيبراني في دوله قطر الاصدار 1 0 فبراير 2024">
           <span class="src-kind" dir="auto">دليل عملي وطني</span>
           <h5 class="src-title" dir="auto">إرشادات اعتماد واستخدام الذكاء الاصطناعي بشكل آمن</h5>
           <p class="src-org" dir="auto">الوكالة الوطنية للأمن السيبراني في دولة قطر، الإصدار 1.0، فبراير 2024</p>
@@ -2904,6 +2904,7 @@ html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
     <p class="book-org" id="bookOrg" dir="auto"></p>
     <div class="book-actions">
       <a class="btn ghost" id="bookOriginal" href="#" target="_blank" rel="noopener"><span data-ar="فتح المصدر الأصلي" data-en="Open the original source">فتح المصدر الأصلي</span></a>
+      <button class="btn ghost" id="bookCopyLink" type="button"><span data-ar="نسخ رابط الكتاب داخل المنصة" data-en="Copy the book link on this platform">نسخ رابط الكتاب داخل المنصة</span></button>
     </div>
     <iframe class="book-frame" id="bookFrame" title="قارئ الكتاب داخل الموقع" loading="lazy"></iframe>
     <p class="book-note" data-ar="إذا لم يظهر الملف داخل القارئ فمصدره يمنع العرض داخل المواقع الأخرى وعندها افتحه من المصدر الأصلي بالزر أعلاه" data-en="If the file does not appear in the reader, its source blocks embedded display, so open it from the original source with the button above">إذا لم يظهر الملف داخل القارئ فمصدره يمنع العرض داخل المواقع الأخرى وعندها افتحه من المصدر الأصلي بالزر أعلاه</p>
@@ -3112,46 +3113,107 @@ var srcAxis='all';
   else if(window.location.hash==='#sources-other') openSrcPage('panelOther',false);
 
   function isPdfLink(href){ return /\.pdf($|[?#])/i.test(href)||/mimetype=application(\/pdf|%2fpdf)/i.test(href); }
+  /* Direct in-platform link for every source: https://aiandlawplatform.com/#read/<source-id>
+     The id is the card data-source-id when set, otherwise a stable hash of the source URL,
+     so it survives reordering of the cards. */
+  function sourceId(card,href){
+    var explicit=card.getAttribute('data-source-id');
+    if(explicit) return explicit;
+    var h=0x811c9dc5;
+    for(var i=0;i<href.length;i++){ h^=href.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+    return 's-'+h.toString(36);
+  }
+  var sourcesById={};
+  var readerInternal=false;
+  var currentSourceId=null;
+  function readerHash(id){ return '#read/'+encodeURIComponent(id); }
+  function parseReaderHash(){
+    var m=window.location.hash.match(/^#read\/(.+)$/);
+    return m?decodeURIComponent(m[1]):null;
+  }
   function closeBookReader(){
     document.body.classList.remove('read-page');
     document.getElementById('bookFrame').src='about:blank';
+    currentSourceId=null;
   }
-  function openBookReader(card,href){
+  function openBookReader(card,href,push){
+    var id=sourceId(card,href);
+    currentSourceId=id;
     document.getElementById('bookTitle').textContent=card.querySelector('.src-title').textContent;
     document.getElementById('bookOrg').textContent=card.querySelector('.src-org').textContent;
     document.getElementById('bookOriginal').href=href;
-    document.getElementById('bookFrame').src=href+(href.indexOf('#')>-1?'':'#view=FitH');
+    document.getElementById('bookFrame').src=isPdfLink(href)?href+(href.indexOf('#')>-1?'':'#view=FitH'):href;
     document.body.classList.add('read-page');
-    if(window.location.hash!=='#read') history.pushState({bookReader:true},'','#read');
+    if(push&&window.location.hash!==readerHash(id)) history.pushState({bookReader:id},'',readerHash(id));
     window.scrollTo(0,0);
   }
+  function openSourceById(id,push){
+    var entry=sourcesById[id];
+    if(!entry) return false;
+    openBookReader(entry.card,entry.href,push);
+    return true;
+  }
   document.querySelectorAll('.src-card .src-open').forEach(function(link){
+    var card=link.closest('.src-card');
     var href=link.getAttribute('href');
+    var id=sourceId(card,href);
+    card.setAttribute('data-source-id',id);
+    sourcesById[id]={card:card,href:href};
     if(!isPdfLink(href)) return;
     var actions=document.createElement('div');
     actions.className='src-actions';
     link.parentNode.insertBefore(actions,link);
-    var readBtn=document.createElement('button');
-    readBtn.type='button';
+    var readBtn=document.createElement('a');
     readBtn.className='src-read';
+    readBtn.href=readerHash(id);
     var label=document.createElement('span');
     label.setAttribute('data-ar','اقرأ داخل الموقع');
     label.setAttribute('data-en','Read on this site');
     label.textContent=(lang==='ar')?'اقرأ داخل الموقع':'Read on this site';
     readBtn.appendChild(label);
-    readBtn.addEventListener('click',function(){ openBookReader(link.closest('.src-card'),href); });
+    readBtn.addEventListener('click',function(e){
+      e.preventDefault();
+      readerInternal=true;
+      openBookReader(card,href,true);
+    });
     actions.appendChild(readBtn);
     actions.appendChild(link);
   });
   document.getElementById('bookBack').addEventListener('click',function(){
-    if(window.location.hash==='#read'){ history.back(); } else { closeBookReader(); }
+    if(readerInternal){ readerInternal=false; history.back(); }
+    else{
+      var entry=currentSourceId?sourcesById[currentSourceId]:null;
+      var panel=entry?entry.card.closest('.src-panel'):null;
+      closeBookReader();
+      window.location.hash=(panel&&panel.id==='panelOther')?'#sources-other':'#sources-ar';
+    }
+  });
+  document.getElementById('bookCopyLink').addEventListener('click',function(){
+    if(!currentSourceId) return;
+    var url=window.location.origin+window.location.pathname+readerHash(currentSourceId);
+    var btn=this;
+    var done=function(){
+      var span=btn.querySelector('span');
+      var old=span.textContent;
+      span.textContent=(lang==='ar')?'تم نسخ الرابط':'Link copied';
+      setTimeout(function(){ span.textContent=old; },2000);
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done,function(){ window.prompt((lang==='ar')?'انسخ رابط الكتاب داخل المنصة':'Copy the book link on this platform',url); });
+    }else{
+      window.prompt((lang==='ar')?'انسخ رابط الكتاب داخل المنصة':'Copy the book link on this platform',url);
+    }
   });
   window.addEventListener('hashchange',function(){
-    if(document.body.classList.contains('read-page')&&window.location.hash!=='#read') closeBookReader();
+    var id=parseReaderHash();
+    if(id){ if(id!==currentSourceId) openSourceById(id,false); }
+    else if(document.body.classList.contains('read-page')) closeBookReader();
   });
   document.querySelectorAll('#mainNav a, footer a[href^="#"]').forEach(function(a){
     a.addEventListener('click',function(){ if(document.body.classList.contains('read-page')) closeBookReader(); });
   });
+  var initialSourceId=parseReaderHash();
+  if(initialSourceId) openSourceById(initialSourceId,false);
 
   var latestPostsData=null;
   function renderLatestPosts(){
