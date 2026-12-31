@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(window.location.hash==='#partnerships'){document.documentElement.classList.add('partnership-route');}</script>
 <style>
 :root{color-scheme:light;--navy:#0b2e52;--navy2:#123f6e;--sky:#1b7fc1;--sky2:#4db2e8;--pale:#eaf4fb;--pale2:#f4f9fd;--ink:#16324a;--muted:#5a7186;--line:#d7e6f2;--gold:#c9a24b;--white:#fff;--shadow:0 10px 30px rgba(11,46,82,.10)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -163,6 +164,34 @@ html[dir=rtl] .read-btn svg{transform:scaleX(-1)}
 .pf-actions .btn{font:inherit;cursor:pointer}
 .pf-direct{color:#cfe6f5;font-size:.93rem}
 .pf-direct a{color:#fff;font-weight:700;direction:ltr;unicode-bidi:embed}
+
+.partnership-page{display:none;min-height:100vh;background:linear-gradient(180deg,#eef6fc 0%,#fff 72%);padding:34px 0 76px}
+body.partnership-page .partnership-page,html.partnership-route .partnership-page,#partnerships:target{display:block}
+body.partnership-page>#fxProgress,body.partnership-page>.topbar,body.partnership-page>header.site,body.partnership-page>nav.main,body.partnership-page>main,body.partnership-page>.book-reader,body.partnership-page>footer,
+html.partnership-route>#fxProgress,html.partnership-route>.topbar,html.partnership-route>header.site,html.partnership-route>nav.main,html.partnership-route>main,html.partnership-route>.book-reader,html.partnership-route>footer{display:none!important}
+body:has(>#partnerships:target)>#fxProgress,body:has(>#partnerships:target)>.topbar,body:has(>#partnerships:target)>header.site,body:has(>#partnerships:target)>nav.main,body:has(>#partnerships:target)>main,body:has(>#partnerships:target)>.book-reader,body:has(>#partnerships:target)>footer{display:none!important}
+.partnership-shell{max-width:980px}
+.partnership-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.partnership-brand{display:flex;align-items:center;gap:13px;color:var(--navy)}
+.partnership-brand .logo{width:56px;height:56px}
+.partnership-brand b{display:block;font-size:1.12rem;line-height:1.45}
+.partnership-brand small{display:block;color:var(--muted);font-size:.88rem;line-height:1.45}
+.partnership-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.partnership-back,.partnership-lang{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1.5px solid var(--navy);border-radius:999px;background:#fff;color:var(--navy);padding:9px 20px;font:inherit;font-weight:700;cursor:pointer}
+.partnership-back:hover,.partnership-lang:hover{background:var(--pale);color:var(--sky)}
+html[dir="ltr"] .partnership-back>span:first-child{transform:scaleX(-1)}
+.partnership-page .partner-box{opacity:1!important;transform:none!important}
+.partnership-kicker{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 16px;margin-bottom:18px;color:#fff;font-weight:700;font-size:.92rem;background:rgba(255,255,255,.08)}
+.partnership-box h2{color:#fff;font-size:clamp(2rem,4vw,2.8rem);line-height:1.45;margin-bottom:14px}
+.partnership-box h2:focus{outline:none}
+.partner-box .pf-submit{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.partner-box .pf-submit:hover{background:#dcbc68;color:var(--navy)}
+.partner-box .pf-alt{background:transparent;border-color:rgba(255,255,255,.68);color:#fff}
+.partner-box .pf-alt:hover{background:rgba(255,255,255,.12);color:#fff}
+.pf-status{margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.38);border-radius:14px;padding:14px 18px;color:#fff;font-size:.96rem}
+.pf-status[hidden]{display:none}
+.partnership-back:focus-visible,.partnership-lang:focus-visible,.pf-actions .btn:focus-visible{outline:3px solid rgba(201,162,75,.75);outline-offset:3px}
+@media(max-width:700px){.partnership-page{padding:24px 0 54px}.partnership-top{align-items:flex-start}.partnership-tools{width:100%}.partnership-back,.partnership-lang{flex:1}.pf-actions .btn{width:100%;justify-content:center}.pf-direct{width:100%;text-align:center}}
 @media(max-width:700px){.pf-grid{grid-template-columns:1fr}.partner-form{padding:22px 18px}}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .contact-card{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;color:inherit;min-height:96px;transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -2871,45 +2900,7 @@ html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
         <span data-ar="دراسات مشتركة" data-en="Joint studies">دراسات مشتركة</span>
         <span data-ar="برامج تدريبية" data-en="Training programmes">برامج تدريبية</span>
       </div>
-      <button class="btn partner-toggle" id="partnerToggle" type="button" aria-expanded="false" aria-controls="partnerForm"><span data-ar="تواصل بشأن الشراكات" data-en="Contact us about partnerships">تواصل بشأن الشراكات</span><span aria-hidden="true">&#9662;</span></button>
-      <form class="partner-form" id="partnerForm" hidden>
-        <h5 data-ar="نموذج التواصل بشأن الشراكات" data-en="Partnership contact form">نموذج التواصل بشأن الشراكات</h5>
-        <p class="pf-note" data-ar="املأ النموذج ثم اضغط إرسال وسيفتح بريدك الرسمي برسالة جاهزة إلى المنصة" data-en="Fill in the form then press send and your email will open with a ready message to the platform">املأ النموذج ثم اضغط إرسال وسيفتح بريدك الرسمي برسالة جاهزة إلى المنصة</p>
-        <div class="pf-grid">
-          <div class="pf-field">
-            <label for="pfName" data-ar="الاسم" data-en="Name">الاسم</label>
-            <input id="pfName" name="name" type="text" autocomplete="name" required data-ph-ar="اكتب الاسم الكريم" data-ph-en="Write your name" placeholder="اكتب الاسم الكريم">
-          </div>
-          <div class="pf-field">
-            <label for="pfOrg" data-ar="الجهة" data-en="Organisation">الجهة</label>
-            <input id="pfOrg" name="organisation" type="text" autocomplete="organization" data-ph-ar="اكتب اسم الجهة" data-ph-en="Write the organisation name" placeholder="اكتب اسم الجهة">
-          </div>
-          <div class="pf-field">
-            <label for="pfEmail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
-            <input id="pfEmail" name="email" type="email" autocomplete="email" dir="ltr" required data-ph-ar="name@example.com" data-ph-en="name@example.com" placeholder="name@example.com">
-          </div>
-          <div class="pf-field">
-            <label for="pfType" data-ar="نوع الشراكة" data-en="Type of partnership">نوع الشراكة</label>
-            <select id="pfType" name="type" required>
-              <option value="" data-ar="اختر نوع الشراكة" data-en="Choose the type of partnership">اختر نوع الشراكة</option>
-              <option value="مذكرة تفاهم" data-ar="مذكرة تفاهم" data-en="Memorandum of understanding">مذكرة تفاهم</option>
-              <option value="تبادل الخبرات" data-ar="تبادل الخبرات" data-en="Exchange of expertise">تبادل الخبرات</option>
-              <option value="فعاليات مشتركة" data-ar="فعاليات مشتركة" data-en="Joint events">فعاليات مشتركة</option>
-              <option value="دراسات مشتركة" data-ar="دراسات مشتركة" data-en="Joint studies">دراسات مشتركة</option>
-              <option value="برامج تدريبية" data-ar="برامج تدريبية" data-en="Training programmes">برامج تدريبية</option>
-              <option value="أخرى" data-ar="أخرى" data-en="Other">أخرى</option>
-            </select>
-          </div>
-          <div class="pf-field full">
-            <label for="pfMessage" data-ar="الرسالة" data-en="Message">الرسالة</label>
-            <textarea id="pfMessage" name="message" required data-ph-ar="اكتب رسالتك بشأن الشراكة المقترحة" data-ph-en="Write your message about the proposed partnership" placeholder="اكتب رسالتك بشأن الشراكة المقترحة"></textarea>
-          </div>
-        </div>
-        <div class="pf-actions">
-          <button class="btn" type="submit"><span data-ar="إرسال إلى بريد المنصة" data-en="Send to the platform email">إرسال إلى بريد المنصة</span></button>
-          <span class="pf-direct"><span data-ar="أو راسلنا مباشرة على" data-en="Or write to us directly at">أو راسلنا مباشرة على</span> <a href="mailto:info@aiandlawplatform.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D9%83%D8%A9%20%D9%85%D8%B9%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86">info@aiandlawplatform.com</a></span>
-        </div>
-      </form>
+      <a class="btn partner-link" href="#partnerships"><span data-ar="تواصل بشأن الشراكات" data-en="Contact us about partnerships">تواصل بشأن الشراكات</span><span aria-hidden="true">&#8599;</span></a>
     </div>
   </div>
 </section>
@@ -2951,6 +2942,81 @@ html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
   </div>
 </section>
 </main>
+
+<div class="partnership-page" id="partnerships" aria-labelledby="partnershipTitle">
+  <div class="wrap partnership-shell">
+    <div class="partnership-top">
+      <a class="partnership-brand" id="partnerHome" href="#home" data-al-ar="منصة الذكاء الاصطناعي والقانون" data-al-en="Artificial Intelligence and Law Platform" aria-label="منصة الذكاء الاصطناعي والقانون">
+        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" fill="#0b2e52"/>
+          <polygon points="50,9 86,29.5 86,70.5 50,91 14,70.5 14,29.5" fill="none" stroke="#4db2e8" stroke-width="1.6"/>
+          <circle cx="50" cy="52" r="27" fill="none" stroke="#4db2e8" stroke-width="1.4" stroke-dasharray="3 4"/>
+          <g stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" fill="none"><line x1="50" y1="30" x2="50" y2="68"/><line x1="32" y1="38" x2="68" y2="38"/><line x1="40" y1="72" x2="60" y2="72"/></g>
+          <circle cx="50" cy="27" r="3.4" fill="#c9a24b"/>
+          <g stroke="#ffffff" stroke-width="1.8" fill="rgba(77,178,232,.35)"><path d="M32 38 L24 52 a9 5.5 0 0 0 16 0 Z"/><path d="M68 38 L60 52 a9 5.5 0 0 0 16 0 Z"/></g>
+        </svg>
+        <span><b data-ar="منصة الذكاء الاصطناعي والقانون" data-en="Artificial Intelligence and Law Platform">منصة الذكاء الاصطناعي والقانون</b><small data-ar="Artificial Intelligence and Law Platform" data-en="منصة الذكاء الاصطناعي والقانون">Artificial Intelligence and Law Platform</small></span>
+      </a>
+      <div class="partnership-tools">
+        <button class="partnership-lang" id="partnerLangToggle" type="button">English</button>
+        <a class="partnership-back" id="partnerBack" href="#partners"><span aria-hidden="true">&#8594;</span><span data-ar="العودة إلى الموقع" data-en="Back to the site">العودة إلى الموقع</span></a>
+      </div>
+    </div>
+    <div class="partner-box partnership-box">
+      <span class="partnership-kicker" data-ar="الشراكات والتعاون" data-en="Partnerships and cooperation">الشراكات والتعاون</span>
+      <h2 id="partnershipTitle" tabindex="-1" data-ar="التواصل بشأن الشراكات" data-en="Partnership contact">التواصل بشأن الشراكات</h2>
+      <p data-ar="ترحب منصة الذكاء الاصطناعي والقانون بالتعاون مع الجامعات ومراكز البحث والجهات القانونية والتقنية لبناء جسور تعاون محلية وعالمية وعقد مذكرات تفاهم لتبادل الخبرات وتنظيم الفعاليات المشتركة وإعداد الدراسات والبرامج التدريبية في تقاطع القانون والذكاء الاصطناعي والتقنية" data-en="The Artificial Intelligence and Law Platform welcomes cooperation with universities research centres and legal and technology bodies to build bridges of local and global cooperation and to conclude memoranda of understanding for exchanging expertise organising joint events and preparing studies and training programmes at the intersection of law artificial intelligence and technology">ترحب منصة الذكاء الاصطناعي والقانون بالتعاون مع الجامعات ومراكز البحث والجهات القانونية والتقنية لبناء جسور تعاون محلية وعالمية وعقد مذكرات تفاهم لتبادل الخبرات وتنظيم الفعاليات المشتركة وإعداد الدراسات والبرامج التدريبية في تقاطع القانون والذكاء الاصطناعي والتقنية</p>
+      <div class="chips">
+        <span data-ar="مذكرات تفاهم" data-en="Memoranda of understanding">مذكرات تفاهم</span>
+        <span data-ar="تبادل الخبرات" data-en="Exchange of expertise">تبادل الخبرات</span>
+        <span data-ar="فعاليات مشتركة" data-en="Joint events">فعاليات مشتركة</span>
+        <span data-ar="دراسات مشتركة" data-en="Joint studies">دراسات مشتركة</span>
+        <span data-ar="برامج تدريبية" data-en="Training programmes">برامج تدريبية</span>
+      </div>
+      <form class="partner-form" id="partnerForm" action="mailto:info@aiandlawplatform.com" method="post" enctype="text/plain" aria-labelledby="partnerFormTitle" aria-describedby="partnerFormNote pfStatus">
+        <h5 id="partnerFormTitle" data-ar="نموذج التواصل بشأن الشراكات" data-en="Partnership contact form">نموذج التواصل بشأن الشراكات</h5>
+        <p class="pf-note" id="partnerFormNote" data-ar="املأ النموذج ثم اضغط إرسال وسيفتح بريدك برسالة جاهزة إلى المنصة وإن لم يفتح فاستخدم فتح البريد في نافذة جديدة أو نسخ الرسالة" data-en="Fill in the form then press send and your email will open with a ready message to the platform If it does not open use open email in a new window or copy the message">املأ النموذج ثم اضغط إرسال وسيفتح بريدك برسالة جاهزة إلى المنصة وإن لم يفتح فاستخدم فتح البريد في نافذة جديدة أو نسخ الرسالة</p>
+        <div class="pf-grid">
+          <div class="pf-field">
+            <label for="pfName" data-ar="الاسم" data-en="Name">الاسم</label>
+            <input id="pfName" name="name" type="text" autocomplete="name" required data-ph-ar="اكتب الاسم الكريم" data-ph-en="Write your name" placeholder="اكتب الاسم الكريم">
+          </div>
+          <div class="pf-field">
+            <label for="pfOrg" data-ar="الجهة" data-en="Organisation">الجهة</label>
+            <input id="pfOrg" name="organisation" type="text" autocomplete="organization" data-ph-ar="اكتب اسم الجهة" data-ph-en="Write the organisation name" placeholder="اكتب اسم الجهة">
+          </div>
+          <div class="pf-field">
+            <label for="pfEmail" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+            <input id="pfEmail" name="email" type="email" autocomplete="email" dir="ltr" required data-ph-ar="name@example.com" data-ph-en="name@example.com" placeholder="name@example.com">
+          </div>
+          <div class="pf-field">
+            <label for="pfType" data-ar="نوع الشراكة" data-en="Type of partnership">نوع الشراكة</label>
+            <select id="pfType" name="type" required>
+              <option value="" data-ar="اختر نوع الشراكة" data-en="Choose the type of partnership">اختر نوع الشراكة</option>
+              <option value="مذكرة تفاهم" data-ar="مذكرة تفاهم" data-en="Memorandum of understanding">مذكرة تفاهم</option>
+              <option value="تبادل الخبرات" data-ar="تبادل الخبرات" data-en="Exchange of expertise">تبادل الخبرات</option>
+              <option value="فعاليات مشتركة" data-ar="فعاليات مشتركة" data-en="Joint events">فعاليات مشتركة</option>
+              <option value="دراسات مشتركة" data-ar="دراسات مشتركة" data-en="Joint studies">دراسات مشتركة</option>
+              <option value="برامج تدريبية" data-ar="برامج تدريبية" data-en="Training programmes">برامج تدريبية</option>
+              <option value="أخرى" data-ar="أخرى" data-en="Other">أخرى</option>
+            </select>
+          </div>
+          <div class="pf-field full">
+            <label for="pfMessage" data-ar="الرسالة" data-en="Message">الرسالة</label>
+            <textarea id="pfMessage" name="message" required data-ph-ar="اكتب رسالتك بشأن الشراكة المقترحة" data-ph-en="Write your message about the proposed partnership" placeholder="اكتب رسالتك بشأن الشراكة المقترحة"></textarea>
+          </div>
+        </div>
+        <div class="pf-actions">
+          <button class="btn pf-submit" id="pfSubmit" type="submit"><span data-ar="إرسال إلى بريد المنصة" data-en="Send to the platform email">إرسال إلى بريد المنصة</span></button>
+          <a class="btn pf-alt" id="pfOpenMail" href="mailto:info@aiandlawplatform.com" target="_blank" rel="noopener"><span data-ar="فتح البريد في نافذة جديدة" data-en="Open email in a new window">فتح البريد في نافذة جديدة</span></a>
+          <button class="btn pf-alt" id="pfCopy" type="button"><span data-ar="نسخ الرسالة" data-en="Copy the message">نسخ الرسالة</span></button>
+          <span class="pf-direct"><span data-ar="أو راسلنا مباشرة على" data-en="Or write to us directly at">أو راسلنا مباشرة على</span> <a href="mailto:info@aiandlawplatform.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D9%83%D8%A9%20%D9%85%D8%B9%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86">info@aiandlawplatform.com</a></span>
+        </div>
+        <div class="pf-status" id="pfStatus" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </div>
+</div>
 
 <div class="book-reader" id="bookReader">
   <div class="wrap">
@@ -3005,7 +3071,7 @@ html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
         <ul>
           <li><a href="mailto:info@aiandlawplatform.com" dir="ltr">info@aiandlawplatform.com</a></li>
           <li><span data-ar="الدوحة دولة قطر" data-en="Doha State of Qatar">الدوحة دولة قطر</span></li>
-          <li><a href="#partners" data-ar="طلبات الشراكة ومذكرات التفاهم" data-en="Partnership &amp; MoU enquiries">طلبات الشراكة ومذكرات التفاهم</a></li>
+          <li><a href="#partnerships" data-ar="طلبات الشراكة ومذكرات التفاهم" data-en="Partnership &amp; MoU enquiries">طلبات الشراكة ومذكرات التفاهم</a></li>
         </ul>
       </div>
     </div>
@@ -3486,33 +3552,203 @@ var srcAxis='all';
 </script>
 <script id="partner-form-js">
 (function(){
-  var toggle=document.getElementById('partnerToggle');
+  var page=document.getElementById('partnerships');
   var form=document.getElementById('partnerForm');
-  if(!toggle||!form) return;
-  toggle.addEventListener('click',function(){
-    var open=form.hidden;
-    form.hidden=!open;
-    toggle.setAttribute('aria-expanded',String(open));
-    if(open){
-      form.scrollIntoView({behavior:'smooth',block:'nearest'});
-      var first=document.getElementById('pfName');
-      if(first) setTimeout(function(){ first.focus({preventScroll:true}); },350);
+  var back=document.getElementById('partnerBack');
+  var home=document.getElementById('partnerHome');
+  var partnerLang=document.getElementById('partnerLangToggle');
+  var mainLang=document.getElementById('langToggle');
+  var openMail=document.getElementById('pfOpenMail');
+  var copyBtn=document.getElementById('pfCopy');
+  var status=document.getElementById('pfStatus');
+  var recipient='info@aiandlawplatform.com';
+  var statusKey=null;
+  if(!page||!form||!openMail||!copyBtn||!status) return;
+
+  function isEnglish(){ return document.documentElement.lang==='en'; }
+  function isPartnershipPage(){ return window.location.hash==='#partnerships'; }
+  function syncLangButton(){
+    if(partnerLang) partnerLang.textContent=isEnglish()?'العربية':'English';
+  }
+  function syncTitle(){
+    if(isPartnershipPage()){
+      document.title=isEnglish()
+        ?'Partnership contact | Artificial Intelligence and Law Platform'
+        :'التواصل بشأن الشراكات | منصة الذكاء الاصطناعي والقانون';
+    }else{
+      document.title=isEnglish()
+        ?'Artificial Intelligence and Law Platform منصة الذكاء الاصطناعي والقانون'
+        :'منصة الذكاء الاصطناعي والقانون Artificial Intelligence and Law Platform';
     }
-  });
-  form.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var en=document.documentElement.lang==='en';
-    function val(id){ var el=document.getElementById(id); return el?el.value.trim():''; }
-    var name=val('pfName'), org=val('pfOrg'), email=val('pfEmail'), type=val('pfType'), message=val('pfMessage');
-    var typeText=type;
+  }
+  function syncPage(focusHeading){
+    var open=isPartnershipPage();
+    document.documentElement.classList.toggle('partnership-route',open);
+    document.body.classList.toggle('partnership-page',open);
+    if(open){
+      document.body.classList.remove('src-page');
+      document.body.classList.remove('read-page');
+      window.scrollTo(0,0);
+      if(focusHeading){
+        var title=document.getElementById('partnershipTitle');
+        if(title) setTimeout(function(){ title.focus({preventScroll:true}); },60);
+      }
+    }
+    syncLangButton();
+    syncTitle();
+    updateMailLink();
+    renderStatus();
+  }
+
+  function fieldValue(id){
+    var el=document.getElementById(id);
+    return el?el.value.trim():'';
+  }
+  function buildMessage(){
+    var en=isEnglish();
+    var name=fieldValue('pfName');
+    var org=fieldValue('pfOrg');
+    var email=fieldValue('pfEmail');
+    var type=fieldValue('pfType');
+    var message=fieldValue('pfMessage');
     var sel=document.getElementById('pfType');
+    var typeText=type;
     if(sel&&sel.selectedIndex>0) typeText=sel.options[sel.selectedIndex].textContent.trim();
     var subject=en?('Partnership enquiry - '+typeText):('طلب شراكة - '+typeText);
     var lines=en
       ?['Name: '+name,'Organisation: '+(org||'-'),'Email: '+email,'Type of partnership: '+typeText,'','Message:',message]
       :['الاسم: '+name,'الجهة: '+(org||'-'),'البريد الإلكتروني: '+email,'نوع الشراكة: '+typeText,'','الرسالة:',message];
-    window.location.href='mailto:info@aiandlawplatform.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+    var body=lines.join('\n');
+    return {
+      subject:subject,
+      body:body,
+      copyText:(en?'To: ':'إلى: ')+recipient+'\n'+(en?'Subject: ':'الموضوع: ')+subject+'\n\n'+body,
+      mailto:'mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+    };
+  }
+  function updateMailLink(){
+    var message=buildMessage();
+    openMail.href=message.mailto;
+    return message;
+  }
+  function validateForm(){
+    if(form.checkValidity()) return true;
+    form.reportValidity();
+    var invalid=form.querySelector(':invalid');
+    if(invalid) invalid.focus();
+    return false;
+  }
+  function statusText(key){
+    var en=isEnglish();
+    if(key==='attempt') return en
+      ?'We tried to open your email with a ready message If it did not open use open email in a new window or copy the message'
+      :'حاولنا فتح بريدك برسالة جاهزة وإن لم يفتح فاستخدم فتح البريد في نافذة جديدة أو نسخ الرسالة';
+    if(key==='openNew') return en
+      ?'Your email should open in a new window with a ready message If it does not open copy the message and send it to '+recipient
+      :'سيفتح بريدك في نافذة جديدة برسالة جاهزة وإن لم يفتح فانسخ الرسالة وأرسلها إلى '+recipient;
+    if(key==='copied') return en
+      ?'The message has been copied Paste it into your email and send it to '+recipient
+      :'تم نسخ الرسالة ويمكنك لصقها في بريدك وإرسالها إلى '+recipient;
+    if(key==='copyManual') return en
+      ?'Copy the message from the window shown then paste it into your email and send it to '+recipient
+      :'انسخ الرسالة من النافذة الظاهرة ثم الصقها في بريدك وأرسلها إلى '+recipient;
+    return '';
+  }
+  function renderStatus(){
+    if(!statusKey){ status.hidden=true; status.textContent=''; return; }
+    status.textContent=statusText(statusKey);
+    status.hidden=false;
+  }
+  function setStatus(key){ statusKey=key; renderStatus(); }
+
+  function fallbackCopy(text){
+    var area=document.createElement('textarea');
+    area.value=text;
+    area.setAttribute('readonly','');
+    area.style.position='fixed';
+    area.style.opacity='0';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0,area.value.length);
+    var copied=false;
+    try{ copied=document.execCommand('copy'); }catch(e){ copied=false; }
+    area.remove();
+    return copied;
+  }
+
+  form.addEventListener('input',updateMailLink);
+  form.addEventListener('change',updateMailLink);
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!validateForm()) return;
+    var message=updateMailLink();
+    setStatus('attempt');
+    var mailLink=document.createElement('a');
+    mailLink.href=message.mailto;
+    mailLink.style.display='none';
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    setTimeout(function(){ mailLink.remove(); },0);
   });
+  openMail.addEventListener('click',function(ev){
+    if(!validateForm()){ ev.preventDefault(); return; }
+    updateMailLink();
+    setStatus('openNew');
+  });
+  copyBtn.addEventListener('click',function(){
+    if(!validateForm()) return;
+    var message=updateMailLink();
+    function copied(){ setStatus('copied'); }
+    function manual(){
+      if(fallbackCopy(message.copyText)){ copied(); return; }
+      window.prompt(isEnglish()?'Copy the partnership message':'انسخ رسالة الشراكة',message.copyText);
+      setStatus('copyManual');
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(message.copyText).then(copied,manual);
+    }else{
+      manual();
+    }
+  });
+
+  if(back){
+    back.addEventListener('click',function(ev){
+      ev.preventDefault();
+      if(window.history&&history.pushState) history.pushState(null,'','#partners');
+      else window.location.hash='#partners';
+      syncPage(false);
+      var partners=document.getElementById('partners');
+      if(partners) partners.scrollIntoView();
+    });
+  }
+  if(home){
+    home.addEventListener('click',function(ev){
+      ev.preventDefault();
+      if(window.history&&history.pushState) history.pushState(null,'','#home');
+      else window.location.hash='#home';
+      syncPage(false);
+      window.scrollTo(0,0);
+    });
+  }
+  if(partnerLang&&mainLang){
+    partnerLang.addEventListener('click',function(){
+      mainLang.click();
+      syncLangButton();
+      syncTitle();
+      updateMailLink();
+      renderStatus();
+    });
+  }
+  if(mainLang){
+    mainLang.addEventListener('click',function(){
+      syncLangButton();
+      syncTitle();
+      updateMailLink();
+      renderStatus();
+    });
+  }
+  window.addEventListener('hashchange',function(){ syncPage(isPartnershipPage()); });
+  syncPage(false);
 })();
 </script>
 </body>
