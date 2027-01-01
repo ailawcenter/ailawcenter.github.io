@@ -2976,12 +2976,11 @@ html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
         <span data-ar="دراسات مشتركة" data-en="Joint studies">دراسات مشتركة</span>
         <span data-ar="برامج تدريبية" data-en="Training programmes">برامج تدريبية</span>
       </div>
-      <form class="partner-form" id="partnerForm" action="https://formsubmit.co/info@aiandlawplatform.com" method="post" aria-labelledby="partnerFormTitle" aria-describedby="partnerFormNote pfStatus">
+      <form class="partner-form" id="partnerForm" action="https://sendm8.com/f/info@aiandlawplatform.com" method="post" aria-labelledby="partnerFormTitle" aria-describedby="partnerFormNote pfStatus">
         <h5 id="partnerFormTitle" data-ar="نموذج التواصل بشأن الشراكات" data-en="Partnership contact form">نموذج التواصل بشأن الشراكات</h5>
-        <p class="pf-note" id="partnerFormNote" data-ar="املأ النموذج ثم اضغط إرسال وستصل رسالتك مباشرة إلى بريد المنصة وإن تعذر الإرسال المباشر فسيفتح Gmail برسالة جاهزة لتضغط إرسال هناك" data-en="Fill in the form then press send and your message will go directly to the platform email If direct sending fails Gmail will open with a ready message for you to press send there">املأ النموذج ثم اضغط إرسال وستصل رسالتك مباشرة إلى بريد المنصة وإن تعذر الإرسال المباشر فسيفتح Gmail برسالة جاهزة لتضغط إرسال هناك</p>
+        <p class="pf-note" id="partnerFormNote" data-ar="املأ النموذج ثم اضغط إرسال وستصل رسالتك مباشرة إلى بريد المنصة" data-en="Fill in the form then press send and your message will go directly to the platform email">املأ النموذج ثم اضغط إرسال وستصل رسالتك مباشرة إلى بريد المنصة</p>
         <input type="hidden" name="_subject" value="طلب شراكة - منصة الذكاء الاصطناعي والقانون">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="pf-grid">
           <div class="pf-field">
@@ -3653,8 +3652,8 @@ var srcAxis='all';
     var en=isEnglish();
     if(key==='sending') return en?'Sending your message to the platform email':'جار إرسال رسالتك إلى بريد المنصة';
     if(key==='sent') return en?'Your message has been sent successfully to the platform email Thank you for contacting us':'تم إرسال رسالتك بنجاح إلى بريد المنصة شكرا لتواصلك معنا';
-    if(key==='fallback') return en?'Direct sending did not complete so Gmail has opened with a ready message Press send there to deliver it to the platform email':'لم يكتمل الإرسال المباشر ففتحنا Gmail برسالة جاهزة اضغط إرسال هناك لتصل إلى بريد المنصة';
-    if(key==='fallbackBlocked') return en?'Direct sending did not complete Use the open Gmail button below and press send there':'لم يكتمل الإرسال المباشر استخدم زر فتح Gmail في الأسفل واضغط إرسال هناك';
+    if(key==='fallback') return en?'Sending did not complete Please try again or copy the message and send it to '+recipient:'لم يكتمل الإرسال حاول مرة أخرى أو انسخ الرسالة وأرسلها إلى '+recipient;
+    if(key==='received') return en?'Your message has been received Thank you for contacting us':'تم استلام رسالتك شكرا لتواصلك معنا';
     if(key==='attempt') return en
       ?'We tried to open your email with a ready message If it did not open use open email in a new window or copy the message'
       :'حاولنا فتح بريدك برسالة جاهزة وإن لم يفتح فاستخدم فتح البريد في نافذة جديدة أو نسخ الرسالة';
@@ -3672,7 +3671,7 @@ var srcAxis='all';
   function renderStatus(){
     if(!statusKey){ status.hidden=true; status.textContent=''; return; }
     status.textContent=statusText(statusKey);
-    status.className='pf-status'+(statusKey==='sent'?' pf-ok':((statusKey==='fallback'||statusKey==='fallbackBlocked')?' pf-warn':''));
+    status.className='pf-status'+((statusKey==='sent'||statusKey==='received')?' pf-ok':(statusKey==='fallback'?' pf-warn':''));
     status.hidden=false;
   }
   function setStatus(key){ statusKey=key; renderStatus(); }
@@ -3701,40 +3700,32 @@ var srcAxis='all';
     sending=true;
     if(submitBtn) submitBtn.disabled=true;
     setStatus('sending');
-    /* Pre-open a tab inside the click gesture so the Gmail fallback is
-       not blocked by popup blockers if direct sending fails. */
-    var fallbackTab=null;
-    try{ fallbackTab=window.open('about:blank','_blank'); }catch(e){ fallbackTab=null; }
-    function finish(ok){
+    function finish(state){
       sending=false;
       if(submitBtn) submitBtn.disabled=false;
-      if(ok){
-        if(fallbackTab&&!fallbackTab.closed) fallbackTab.close();
-        setStatus('sent');
+      if(state==='sent'||state==='received'){
+        setStatus(state);
         form.reset();
         updateMailLink();
         status.scrollIntoView({behavior:'smooth',block:'center'});
-      }else if(fallbackTab&&!fallbackTab.closed){
-        fallbackTab.location.href=message.gmail;
-        setStatus('fallback');
       }else{
-        setStatus('fallbackBlocked');
+        setStatus('fallback');
       }
     }
     var payload={
-      name:message.fields.name,
-      organisation:message.fields.organisation,
+      'الاسم':message.fields.name,
+      'الجهة':message.fields.organisation,
+      'البريد الإلكتروني':message.fields.email,
+      'نوع الشراكة':message.fields.type,
+      'الرسالة':message.fields.message,
       email:message.fields.email,
-      type:message.fields.type,
-      message:message.fields.message,
       _subject:message.subject,
       _replyto:message.fields.email,
-      _template:'table',
-      _captcha:'false'
+      _gotcha:''
     };
     var controller=('AbortController' in window)?new AbortController():null;
     var timer=controller?setTimeout(function(){controller.abort();},15000):null;
-    fetch('https://formsubmit.co/ajax/'+recipient,{
+    fetch('https://sendm8.com/f/'+recipient,{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(payload),
@@ -3742,12 +3733,15 @@ var srcAxis='all';
     }).then(function(res){
       if(timer) clearTimeout(timer);
       return res.json().catch(function(){ return null; }).then(function(data){
-        var ok=res.ok&&data&&(data.success===true||data.success==='true');
-        finish(!!ok);
+        if(res.ok&&data&&data.ok===true){
+          finish((data.pending||data.form_status==='pending')?'received':'sent');
+        }else{
+          finish('error');
+        }
       });
     }).catch(function(){
       if(timer) clearTimeout(timer);
-      finish(false);
+      finish('error');
     });
   });
   openMail.addEventListener('click',function(ev){
