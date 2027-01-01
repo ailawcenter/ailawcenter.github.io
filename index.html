@@ -190,6 +190,9 @@ html[dir="ltr"] .partnership-back>span:first-child{transform:scaleX(-1)}
 .partner-box .pf-alt:hover{background:rgba(255,255,255,.12);color:#fff}
 .pf-status{margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.38);border-radius:14px;padding:14px 18px;color:#fff;font-size:.96rem}
 .pf-status[hidden]{display:none}
+.pf-status.pf-ok{background:rgba(22,163,74,.28);border-color:rgba(134,239,172,.8)}
+.pf-status.pf-warn{background:rgba(217,119,6,.3);border-color:rgba(252,211,77,.85)}
+.pf-submit[disabled]{opacity:.65;cursor:wait}
 .partnership-back:focus-visible,.partnership-lang:focus-visible,.pf-actions .btn:focus-visible{outline:3px solid rgba(201,162,75,.75);outline-offset:3px}
 @media(max-width:700px){.partnership-page{padding:24px 0 54px}.partnership-top{align-items:flex-start}.partnership-tools{width:100%}.partnership-back,.partnership-lang{flex:1}.pf-actions .btn{width:100%;justify-content:center}.pf-direct{width:100%;text-align:center}}
 @media(max-width:700px){.pf-grid{grid-template-columns:1fr}.partner-form{padding:22px 18px}}
@@ -2973,9 +2976,13 @@ html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
         <span data-ar="دراسات مشتركة" data-en="Joint studies">دراسات مشتركة</span>
         <span data-ar="برامج تدريبية" data-en="Training programmes">برامج تدريبية</span>
       </div>
-      <form class="partner-form" id="partnerForm" action="mailto:info@aiandlawplatform.com" method="post" enctype="text/plain" aria-labelledby="partnerFormTitle" aria-describedby="partnerFormNote pfStatus">
+      <form class="partner-form" id="partnerForm" action="https://formsubmit.co/info@aiandlawplatform.com" method="post" aria-labelledby="partnerFormTitle" aria-describedby="partnerFormNote pfStatus">
         <h5 id="partnerFormTitle" data-ar="نموذج التواصل بشأن الشراكات" data-en="Partnership contact form">نموذج التواصل بشأن الشراكات</h5>
-        <p class="pf-note" id="partnerFormNote" data-ar="املأ النموذج ثم اضغط إرسال وسيفتح بريدك برسالة جاهزة إلى المنصة وإن لم يفتح فاستخدم فتح البريد في نافذة جديدة أو نسخ الرسالة" data-en="Fill in the form then press send and your email will open with a ready message to the platform If it does not open use open email in a new window or copy the message">املأ النموذج ثم اضغط إرسال وسيفتح بريدك برسالة جاهزة إلى المنصة وإن لم يفتح فاستخدم فتح البريد في نافذة جديدة أو نسخ الرسالة</p>
+        <p class="pf-note" id="partnerFormNote" data-ar="املأ النموذج ثم اضغط إرسال وستصل رسالتك مباشرة إلى بريد المنصة وإن تعذر الإرسال المباشر فسيفتح Gmail برسالة جاهزة لتضغط إرسال هناك" data-en="Fill in the form then press send and your message will go directly to the platform email If direct sending fails Gmail will open with a ready message for you to press send there">املأ النموذج ثم اضغط إرسال وستصل رسالتك مباشرة إلى بريد المنصة وإن تعذر الإرسال المباشر فسيفتح Gmail برسالة جاهزة لتضغط إرسال هناك</p>
+        <input type="hidden" name="_subject" value="طلب شراكة - منصة الذكاء الاصطناعي والقانون">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="pf-grid">
           <div class="pf-field">
             <label for="pfName" data-ar="الاسم" data-en="Name">الاسم</label>
@@ -3008,7 +3015,7 @@ html[dir="ltr"] .latest-track{animation-name:latestMarqueeLtr}
         </div>
         <div class="pf-actions">
           <button class="btn pf-submit" id="pfSubmit" type="submit"><span data-ar="إرسال إلى بريد المنصة" data-en="Send to the platform email">إرسال إلى بريد المنصة</span></button>
-          <a class="btn pf-alt" id="pfOpenMail" href="mailto:info@aiandlawplatform.com" target="_blank" rel="noopener"><span data-ar="فتح البريد في نافذة جديدة" data-en="Open email in a new window">فتح البريد في نافذة جديدة</span></a>
+          <a class="btn pf-alt" id="pfOpenMail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@aiandlawplatform.com" target="_blank" rel="noopener"><span data-ar="فتح Gmail برسالة جاهزة" data-en="Open Gmail with a ready message">فتح Gmail برسالة جاهزة</span></a>
           <button class="btn pf-alt" id="pfCopy" type="button"><span data-ar="نسخ الرسالة" data-en="Copy the message">نسخ الرسالة</span></button>
           <span class="pf-direct"><span data-ar="أو راسلنا مباشرة على" data-en="Or write to us directly at">أو راسلنا مباشرة على</span> <a href="mailto:info@aiandlawplatform.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B4%D8%B1%D8%A7%D9%83%D8%A9%20%D9%85%D8%B9%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86">info@aiandlawplatform.com</a></span>
         </div>
@@ -3561,6 +3568,8 @@ var srcAxis='all';
   var openMail=document.getElementById('pfOpenMail');
   var copyBtn=document.getElementById('pfCopy');
   var status=document.getElementById('pfStatus');
+  var submitBtn=document.getElementById('pfSubmit');
+  var sending=false;
   var recipient='info@aiandlawplatform.com';
   var statusKey=null;
   if(!page||!form||!openMail||!copyBtn||!status) return;
@@ -3623,12 +3632,14 @@ var srcAxis='all';
       subject:subject,
       body:body,
       copyText:(en?'To: ':'إلى: ')+recipient+'\n'+(en?'Subject: ':'الموضوع: ')+subject+'\n\n'+body,
-      mailto:'mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+      mailto:'mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body),
+      gmail:'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(recipient)+'&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body),
+      fields:{name:name,organisation:org||'-',email:email,type:typeText,message:message}
     };
   }
   function updateMailLink(){
     var message=buildMessage();
-    openMail.href=message.mailto;
+    openMail.href=message.gmail;
     return message;
   }
   function validateForm(){
@@ -3640,6 +3651,10 @@ var srcAxis='all';
   }
   function statusText(key){
     var en=isEnglish();
+    if(key==='sending') return en?'Sending your message to the platform email':'جار إرسال رسالتك إلى بريد المنصة';
+    if(key==='sent') return en?'Your message has been sent successfully to the platform email Thank you for contacting us':'تم إرسال رسالتك بنجاح إلى بريد المنصة شكرا لتواصلك معنا';
+    if(key==='fallback') return en?'Direct sending did not complete so Gmail has opened with a ready message Press send there to deliver it to the platform email':'لم يكتمل الإرسال المباشر ففتحنا Gmail برسالة جاهزة اضغط إرسال هناك لتصل إلى بريد المنصة';
+    if(key==='fallbackBlocked') return en?'Direct sending did not complete Use the open Gmail button below and press send there':'لم يكتمل الإرسال المباشر استخدم زر فتح Gmail في الأسفل واضغط إرسال هناك';
     if(key==='attempt') return en
       ?'We tried to open your email with a ready message If it did not open use open email in a new window or copy the message'
       :'حاولنا فتح بريدك برسالة جاهزة وإن لم يفتح فاستخدم فتح البريد في نافذة جديدة أو نسخ الرسالة';
@@ -3657,6 +3672,7 @@ var srcAxis='all';
   function renderStatus(){
     if(!statusKey){ status.hidden=true; status.textContent=''; return; }
     status.textContent=statusText(statusKey);
+    status.className='pf-status'+(statusKey==='sent'?' pf-ok':((statusKey==='fallback'||statusKey==='fallbackBlocked')?' pf-warn':''));
     status.hidden=false;
   }
   function setStatus(key){ statusKey=key; renderStatus(); }
@@ -3680,15 +3696,59 @@ var srcAxis='all';
   form.addEventListener('change',updateMailLink);
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
-    if(!validateForm()) return;
+    if(sending||!validateForm()) return;
     var message=updateMailLink();
-    setStatus('attempt');
-    var mailLink=document.createElement('a');
-    mailLink.href=message.mailto;
-    mailLink.style.display='none';
-    document.body.appendChild(mailLink);
-    mailLink.click();
-    setTimeout(function(){ mailLink.remove(); },0);
+    sending=true;
+    if(submitBtn) submitBtn.disabled=true;
+    setStatus('sending');
+    /* Pre-open a tab inside the click gesture so the Gmail fallback is
+       not blocked by popup blockers if direct sending fails. */
+    var fallbackTab=null;
+    try{ fallbackTab=window.open('about:blank','_blank'); }catch(e){ fallbackTab=null; }
+    function finish(ok){
+      sending=false;
+      if(submitBtn) submitBtn.disabled=false;
+      if(ok){
+        if(fallbackTab&&!fallbackTab.closed) fallbackTab.close();
+        setStatus('sent');
+        form.reset();
+        updateMailLink();
+        status.scrollIntoView({behavior:'smooth',block:'center'});
+      }else if(fallbackTab&&!fallbackTab.closed){
+        fallbackTab.location.href=message.gmail;
+        setStatus('fallback');
+      }else{
+        setStatus('fallbackBlocked');
+      }
+    }
+    var payload={
+      name:message.fields.name,
+      organisation:message.fields.organisation,
+      email:message.fields.email,
+      type:message.fields.type,
+      message:message.fields.message,
+      _subject:message.subject,
+      _replyto:message.fields.email,
+      _template:'table',
+      _captcha:'false'
+    };
+    var controller=('AbortController' in window)?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort();},15000):null;
+    fetch('https://formsubmit.co/ajax/'+recipient,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload),
+      signal:controller?controller.signal:undefined
+    }).then(function(res){
+      if(timer) clearTimeout(timer);
+      return res.json().catch(function(){ return null; }).then(function(data){
+        var ok=res.ok&&data&&(data.success===true||data.success==='true');
+        finish(!!ok);
+      });
+    }).catch(function(){
+      if(timer) clearTimeout(timer);
+      finish(false);
+    });
   });
   openMail.addEventListener('click',function(ev){
     if(!validateForm()){ ev.preventDefault(); return; }
